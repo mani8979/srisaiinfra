@@ -269,9 +269,13 @@ export default function Navbar({ onOpenQuote }) {
                           {SERVICES.map((service, sIdx) => (
                             <Link
                               key={service.id}
-                              to={`/services?highlight=${service.id}`}
+                              to={`/services/${service.id}`}
                               onClick={() => setServicesDropdownOpen(false)}
-                              className="group/item flex items-start p-2.5 rounded-xl border border-transparent hover:border-emerald-500/40 hover:bg-emerald-950/60 hover:shadow-sm transition-all duration-200 cursor-pointer"
+                              className={`group/item flex items-start p-2.5 rounded-xl border transition-all duration-200 cursor-pointer ${
+                                location.pathname === `/services/${service.id}`
+                                  ? 'border-emerald-500/50 bg-emerald-950/70'
+                                  : 'border-transparent hover:border-emerald-500/40 hover:bg-emerald-950/60 hover:shadow-sm'
+                              }`}
                             >
                               {/* Service Icon */}
                               <div className="w-9 h-9 rounded-lg bg-emerald-900/50 border border-emerald-500/30 flex items-center justify-center shrink-0 mt-0.5 text-emerald-400 group-hover/item:scale-110 group-hover/item:bg-emerald-500 group-hover/item:text-slate-950 group-hover/item:shadow-md transition-all duration-200">
@@ -494,12 +498,16 @@ export default function Navbar({ onOpenQuote }) {
                           {SERVICES.map((s, idx) => (
                             <Link
                               key={s.id}
-                              to={`/services?highlight=${s.id}`}
+                              to={`/services/${s.id}`}
                               onClick={() => {
                                 setIsOpen(false);
                                 setMobileServicesOpen(false);
                               }}
-                              className="group flex items-center justify-between px-3 py-2.5 rounded-lg text-sm text-slate-200 hover:text-white hover:bg-emerald-950/50 active:bg-emerald-900/70 border border-transparent hover:border-emerald-500/30 transition-all duration-200"
+                              className={`group flex items-center justify-between px-3 py-2.5 rounded-lg text-sm border transition-all duration-200 ${
+                                location.pathname === `/services/${s.id}`
+                                  ? 'text-white bg-emerald-950/70 border-emerald-500/40'
+                                  : 'text-slate-200 hover:text-white hover:bg-emerald-950/50 active:bg-emerald-900/70 border-transparent hover:border-emerald-500/30'
+                              }`}
                             >
                               <div className="flex items-center space-x-2.5 min-w-0">
                                 <div className="w-7 h-7 rounded-md bg-emerald-900/50 border border-emerald-500/30 flex items-center justify-center shrink-0 text-emerald-400 group-hover:scale-105 transition-transform">

@@ -16,8 +16,10 @@ import ClientsPage from './pages/ClientsPage';
 import ReferralsPage from './pages/ReferralsPage';
 import ContactPage from './pages/ContactPage';
 import ContainersPage from './pages/ContainersPage';
+import ServiceDetailPage from './pages/ServiceDetailPage';
 
 import { PROJECTS } from './data/companyData';
+import { SERVICE_PAGES_DATA } from './data/servicePagesData';
 
 const ROUTE_META = {
   '/': {
@@ -30,7 +32,19 @@ const ROUTE_META = {
   },
   '/services': {
     title: 'Our Services | Sai Sri Infra Solutions',
-    description: 'Explore our 9 specialized architectural services: ACP sheet fixing, structural front elevation glass fixing, louvers, and interior office partitions.'
+    description: 'Explore our 4 specialized architectural services: Elevations, Glazing Works, Aluminium Composite Panel Works, and Modern Modular Containers.'
+  },
+  '/services/elevations': {
+    title: SERVICE_PAGES_DATA.elevations.routeTitle,
+    description: SERVICE_PAGES_DATA.elevations.routeDescription
+  },
+  '/services/glazing-works': {
+    title: SERVICE_PAGES_DATA['glazing-works'].routeTitle,
+    description: SERVICE_PAGES_DATA['glazing-works'].routeDescription
+  },
+  '/services/aluminium-composite-panel-works': {
+    title: SERVICE_PAGES_DATA['aluminium-composite-panel-works'].routeTitle,
+    description: SERVICE_PAGES_DATA['aluminium-composite-panel-works'].routeDescription
   },
   '/projects': {
     title: 'Our Projects | Sai Sri Infra Solutions',
@@ -169,6 +183,33 @@ function MainApp() {
                 <ServicesPage
                   onSelectService={handleSelectService}
                   onOpenQuote={handleOpenQuote}
+                />
+              }
+            />
+            <Route
+              path="/services/elevations"
+              element={
+                <ServiceDetailPage
+                  serviceId="elevations"
+                  onSelectProject={handleSelectProject}
+                />
+              }
+            />
+            <Route
+              path="/services/glazing-works"
+              element={
+                <ServiceDetailPage
+                  serviceId="glazing-works"
+                  onSelectProject={handleSelectProject}
+                />
+              }
+            />
+            <Route
+              path="/services/aluminium-composite-panel-works"
+              element={
+                <ServiceDetailPage
+                  serviceId="aluminium-composite-panel-works"
+                  onSelectProject={handleSelectProject}
                 />
               }
             />

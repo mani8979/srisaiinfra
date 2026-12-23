@@ -112,7 +112,7 @@ export default function Footer({ onOpenQuote }) {
                 {SERVICES.slice(0, 5).map((s) => (
                   <li key={s.id}>
                     <Link
-                      to={`/services?highlight=${s.id}`}
+                      to={`/services/${s.id}`}
                       className="hover:text-emerald-400 transition-colors flex items-center"
                     >
                       <span className="truncate">{s.title}</span>

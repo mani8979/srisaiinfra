@@ -428,13 +428,12 @@ export default function HomePage({ onOpenQuote, onSelectProject, onSelectService
 
                   {/* Card Action Buttons */}
                   <div className="pt-2 flex items-center justify-between border-t border-slate-200/80">
-                    <button
-                      type="button"
-                      onClick={() => onSelectService(service)}
-                      className="text-xs font-semibold text-slate-700 hover:text-emerald-700 transition-colors cursor-pointer"
+                    <Link
+                      to={`/services/${service.id}`}
+                      className="text-xs font-semibold text-slate-700 hover:text-emerald-700 transition-colors"
                     >
-                      View Details &rarr;
-                    </button>
+                      Explore {service.shortTitle} &rarr;
+                    </Link>
 
                     <button
                       type="button"

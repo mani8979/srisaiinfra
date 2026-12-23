@@ -9,11 +9,11 @@ import { motion, useInView, useReducedMotion } from 'framer-motion';
  */
 export function StaggerContainer({
   children,
-  staggerDelay = 0.12,
-  delayChildren = 0.05,
+  staggerDelay = 0.08,
+  delayChildren = 0.03,
   className = '',
-  amount = 0.15,
-  once = false,
+  amount = 0.02,
+  once = true,
   as = 'div',
   style = {}
 }) {
@@ -64,8 +64,8 @@ export function StaggerContainer({
  */
 export function StaggerItem({
   children,
-  yOffset = 22,
-  duration = 0.6,
+  yOffset = 16,
+  duration = 0.5,
   className = '',
   as = 'div',
   scale = false,

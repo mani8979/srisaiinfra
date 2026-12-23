@@ -4,7 +4,6 @@ import {
   Building2, 
   CheckCircle2, 
   ArrowRight, 
-  ExternalLink,
   ShieldCheck, 
   Sparkles,
   PhoneCall,
@@ -151,14 +150,13 @@ export default function ServicesPage({ onSelectService, onOpenQuote }) {
 
                       {/* Card Actions */}
                       <div className="pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
-                        <button
-                          type="button"
-                          onClick={() => onSelectService(service)}
-                          className="text-xs font-semibold text-slate-700 hover:text-emerald-700 transition-colors inline-flex items-center cursor-pointer py-1.5"
+                        <Link
+                          to={`/services/${service.id}`}
+                          className="text-xs font-semibold text-slate-800 hover:text-emerald-700 transition-colors inline-flex items-center py-1.5"
                         >
-                          <span>View Details</span>
-                          <ExternalLink className="w-3.5 h-3.5 ml-1" />
-                        </button>
+                          <span>Explore {service.shortTitle}</span>
+                          <ArrowRight className="w-3.5 h-3.5 ml-1" />
+                        </Link>
 
                         <button
                           type="button"
