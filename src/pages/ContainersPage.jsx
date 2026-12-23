@@ -156,25 +156,13 @@ export default function ContainersPage({ onSelectProject }) {
                   </div>
 
                   {/* Card Details */}
-                  <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between space-y-4">
-                    <div>
-                      <h3 className="text-lg sm:text-xl font-bold text-slate-900 font-heading group-hover:text-emerald-700 transition-colors">
-                        {design.title}
-                      </h3>
-                      <p className="text-sm text-slate-600 mt-1.5 leading-relaxed">
-                        {design.caption}
-                      </p>
-                    </div>
-
-                    <div className="pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
-                      <span className="font-medium text-slate-500">
-                        {design.category}
-                      </span>
-                      <span className="text-emerald-700 font-semibold group-hover:underline inline-flex items-center">
-                        <span>View Full Size</span>
-                        <ArrowRight className="w-3.5 h-3.5 ml-1 group-hover:translate-x-0.5 transition-transform" />
-                      </span>
-                    </div>
+                  <div className="p-5 sm:p-6 flex-1">
+                    <h3 className="text-lg sm:text-xl font-bold text-slate-900 font-heading group-hover:text-emerald-700 transition-colors">
+                      {design.title}
+                    </h3>
+                    <p className="text-sm text-slate-600 mt-1.5 leading-relaxed">
+                      {design.caption}
+                    </p>
                   </div>
                 </article>
               </StaggerItem>
