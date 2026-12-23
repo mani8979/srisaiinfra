@@ -50,12 +50,12 @@ export default function Footer({ onOpenQuote }) {
               </Link>
 
               <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
-                Established in 2017 with our guiding motto <span className="text-amber-300 font-semibold">&ldquo;{COMPANY_INFO.motto}&rdquo;</span>. Specialists in architectural aluminium, ACP cladding, structural glass fixing, and executive office partitions.
+                Established in 2014 with our guiding motto <span className="text-amber-300 font-semibold">&ldquo;{COMPANY_INFO.motto}&rdquo;</span>. Specialists in architectural aluminium, ACP cladding, structural glass fixing, and executive office partitions.
               </p>
 
               <div className="pt-1 flex items-center space-x-2 text-xs text-emerald-400">
                 <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0" />
-                <span>Over 235+ successful commercial engagements</span>
+                <span>Over 700+ successful commercial projects</span>
               </div>
             </div>
 

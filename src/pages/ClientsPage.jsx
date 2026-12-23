@@ -86,7 +86,7 @@ export default function ClientsPage({ onOpenQuote }) {
                     <TrendingUp className="w-5 h-5" />
                   </div>
                   <div>
-                    <h4 className="text-sm font-bold text-slate-900">Documented Milestone: 235+ Projects</h4>
+                    <h4 className="text-sm font-bold text-slate-900">Documented Milestone: 700+ Projects</h4>
                     <p className="text-xs text-slate-600 mt-0.5">
                       Spanning retail showrooms, corporate offices, healthcare facilities, and hospitality buildings.
                     </p>

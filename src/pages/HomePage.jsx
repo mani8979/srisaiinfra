@@ -82,11 +82,11 @@ export default function HomePage({ onOpenQuote, onSelectProject, onSelectService
             
             {/* Left Column: Heading & CTAs (7 cols) */}
             <div className="lg:col-span-7 space-y-6 text-center lg:text-left">
-              {/* Est. 2017 & Motto Pill */}
+              {/* Est. 2014 & Motto Pill */}
               <ScrollReveal direction="down" delay={0.05}>
                 <div className="inline-flex items-center space-x-2.5 px-3.5 py-1.5 rounded-full bg-emerald-950/70 border border-emerald-500/40 text-emerald-300 text-xs sm:text-sm font-medium shadow-sm">
                   <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
-                  <span className="uppercase tracking-wider font-semibold">Established 2017</span>
+                  <span className="uppercase tracking-wider font-semibold">Established 2014</span>
                   <span className="text-emerald-400/60">&bull;</span>
                   <span className="text-amber-300 font-medium">Motto: &ldquo;{COMPANY_INFO.motto}&rdquo;</span>
                 </div>
@@ -204,7 +204,7 @@ export default function HomePage({ onOpenQuote, onSelectProject, onSelectService
                 {/* Overlapping Metric Tag */}
                 <ScrollReveal direction="down" delay={0.35} className="absolute -top-3 right-1 sm:-top-4 sm:-right-4 z-20">
                   <div className="bg-gradient-to-br from-emerald-600 to-green-700 text-white p-2.5 sm:p-3 rounded-xl shadow-xl border border-emerald-400/30 text-center">
-                    <span className="block text-xl sm:text-2xl font-black font-heading leading-none">235+</span>
+                    <span className="block text-xl sm:text-2xl font-black font-heading leading-none">700+</span>
                     <span className="text-[10px] uppercase font-bold tracking-wider opacity-90">Projects Done</span>
                   </div>
                 </ScrollReveal>
@@ -323,7 +323,7 @@ export default function HomePage({ onOpenQuote, onSelectProject, onSelectService
               </h2>
 
               <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-                Sai Sri Infra Solutions was established in 2017. The company initially started with facility services, including housekeeping, and gradually expanded its service catalogue into aluminium, glass and architectural solutions.
+                Sai Sri Infra Solutions was established in 2014. The company initially started with facility services, including housekeeping, and gradually expanded its service catalogue into aluminium, glass and architectural solutions.
               </p>
 
               <blockquote className="border-l-4 border-emerald-600 pl-4 py-2 my-2 bg-emerald-50/60 rounded-r-lg">
@@ -336,7 +336,7 @@ export default function HomePage({ onOpenQuote, onSelectProject, onSelectService
               </blockquote>
 
               <p className="text-sm text-slate-600 leading-relaxed">
-                Today, with documented experience executing over <strong>235+ projects</strong>, we partner with retail showrooms, corporate complexes, hotels, and healthcare institutions across Telangana and Andhra Pradesh.
+                Today, with documented experience executing over <strong>700+ projects</strong>, we partner with retail showrooms, corporate complexes, hotels, and healthcare institutions across Telangana and Andhra Pradesh.
               </p>
 
               <div className="pt-2 flex flex-wrap gap-4">

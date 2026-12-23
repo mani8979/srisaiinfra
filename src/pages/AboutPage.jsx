@@ -33,7 +33,7 @@ export default function AboutPage({ onOpenQuote }) {
           <ScrollReveal direction="down" delay={0.05}>
             <div className="inline-flex items-center space-x-2 text-xs font-semibold uppercase tracking-wider text-emerald-400 bg-emerald-950/70 border border-emerald-500/30 px-3.5 py-1.5 rounded-full mb-4">
               <Building2 className="w-4 h-4 text-emerald-400" />
-              <span>Established 2017 &bull; Architectural Solutions</span>
+              <span>Established 2014 &bull; Architectural Solutions</span>
             </div>
           </ScrollReveal>
 
@@ -70,7 +70,7 @@ export default function AboutPage({ onOpenQuote }) {
               </h2>
 
               <p className="text-base sm:text-lg text-slate-700 leading-relaxed font-normal">
-                Sai Sri Infra Solutions was established in 2017. The company initially started with facility services, including housekeeping, and gradually expanded its service catalogue into aluminium, glass and architectural solutions.
+                Sai Sri Infra Solutions was established in 2014. The company initially started with facility services, including housekeeping, and gradually expanded its service catalogue into aluminium, glass and architectural solutions.
               </p>
 
               <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
@@ -93,12 +93,12 @@ export default function AboutPage({ onOpenQuote }) {
 
               <div className="grid grid-cols-2 gap-4 pt-2">
                 <div className="p-4 rounded-xl bg-slate-50 border border-slate-200">
-                  <span className="block text-2xl font-black text-brand-navy font-heading">2017</span>
+                  <span className="block text-2xl font-black text-brand-navy font-heading">2014</span>
                   <span className="text-xs font-semibold text-slate-600 uppercase">Year of Establishment</span>
                 </div>
                 <div className="p-4 rounded-xl bg-slate-50 border border-slate-200">
-                  <span className="block text-2xl font-black text-emerald-700 font-heading">235+</span>
-                  <span className="text-xs font-semibold text-slate-600 uppercase">Completed Engagements</span>
+                  <span className="block text-2xl font-black text-emerald-700 font-heading">700+</span>
+                  <span className="text-xs font-semibold text-slate-600 uppercase">Completed Projects</span>
                 </div>
               </div>
             </ScrollReveal>
@@ -168,7 +168,7 @@ export default function AboutPage({ onOpenQuote }) {
               Growth & Milestones
             </span>
             <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-slate-900 font-heading mt-2">
-              Our Journey Since 2017
+              Our Journey Since 2014
             </h2>
             <p className="text-sm sm:text-base text-slate-600 mt-1">
               Tracing our expansion from facility services to premier architectural aluminium and facade solutions.

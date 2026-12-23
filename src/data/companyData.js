@@ -8,7 +8,7 @@ export const COMPANY_INFO = {
   shortName: "Sai Sri Infra",
   tagline: "Serve All to the BEST",
   motto: "Serve All to the BEST",
-  established: 2017,
+  established: 2014,
   phone: "+91 82972 01888",
   phoneRaw: "8297201888",
   phoneDisplay: "82972 01888",
@@ -17,10 +17,10 @@ export const COMPANY_INFO = {
   address: "Hyderabad & Telangana Regional Hubs",
   serviceRegions: "Serving Telangana, Andhra Pradesh & South India Commercial Projects",
   workingHours: "Monday – Saturday: 8:30 AM – 7:30 PM",
-  experienceMetric: "235+ Projects Executed & Service Engagements",
+  experienceMetric: "700+ Projects Executed & Service Engagements",
   stats: [
-    { label: "Established Year", value: "2017", detail: "Serving commercial & architectural clients" },
-    { label: "Projects & Engagements", value: "235+", detail: "Documented portfolio milestone" },
+    { label: "Established Year", value: "2014", detail: "Serving commercial & architectural clients" },
+    { label: "Projects & Engagements", value: "700+", detail: "Documented portfolio milestone" },
     { label: "Core Specialisations", value: "4 Core", detail: "Elevations, Glazing, ACP Panels & Modular Containers" },
     { label: "Client Satisfaction", value: "100%", detail: "Committed to quality & precision" }
   ]
@@ -336,9 +336,9 @@ export const REFERRALS_DATA = {
 
 export const COMPANY_JOURNEY = [
   {
-    year: "2017",
+    year: "2014",
     title: "Foundation & Inception",
-    description: "Sai Sri Infra Solutions was established in 2017. The enterprise initially commenced operations in specialized facility services, including professional housekeeping and maintenance for commercial establishments."
+    description: "Sai Sri Infra Solutions was established in 2014. The enterprise initially commenced operations in specialized facility services, including professional housekeeping and maintenance for commercial establishments."
   },
   {
     year: "2018 – 2019",
@@ -353,7 +353,7 @@ export const COMPANY_JOURNEY = [
   {
     year: "2023 – Present",
     title: "Milestone Growth & Portfolio Strength",
-    description: "Achieved over 235+ completed projects and service engagements. Recognized for living up to the motto 'Serve All to the BEST' with robust commercial client relationships and ongoing multi-site executions."
+    description: "Achieved over 700+ completed projects and service engagements. Recognized for living up to the motto 'Serve All to the BEST' with robust commercial client relationships and ongoing multi-site executions."
   }
 ];
 

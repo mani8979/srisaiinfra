@@ -106,7 +106,7 @@ export default function QuoteModal({ isOpen, onClose, initialService = '' }) {
 
           <div className="flex items-center space-x-2 text-emerald-400 text-xs font-semibold uppercase tracking-wider mb-1">
             <Building className="w-4 h-4" />
-            <span>Sai Sri Infra Solutions &bull; Est. 2017</span>
+            <span>Sai Sri Infra Solutions &bull; Est. 2014</span>
           </div>
           <h2 id="quote-modal-title" className="text-xl sm:text-2xl font-bold font-heading text-white">
             Request a Free Project Quotation

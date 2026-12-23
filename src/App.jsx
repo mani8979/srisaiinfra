@@ -24,11 +24,11 @@ import { SERVICE_PAGES_DATA } from './data/servicePagesData';
 const ROUTE_META = {
   '/': {
     title: 'Sai Sri Infra Solutions | Aluminium, ACP & Glass Works',
-    description: 'Sai Sri Infra Solutions delivers professional architectural aluminium, ACP sheet fixing, structural front elevations, and office partitions with steadfast dedication since 2017.'
+    description: 'Sai Sri Infra Solutions delivers professional architectural aluminium, ACP sheet fixing, structural front elevations, and office partitions with steadfast dedication since 2014.'
   },
   '/about': {
     title: 'About Us | Sai Sri Infra Solutions',
-    description: 'Learn about Sai Sri Infra Solutions, established in 2017 with our foundational motto "Serve All to the BEST". Commercial facade and office partition specialists.'
+    description: 'Learn about Sai Sri Infra Solutions, established in 2014 with our foundational motto "Serve All to the BEST". Commercial facade and office partition specialists.'
   },
   '/services': {
     title: 'Our Services | Sai Sri Infra Solutions',
@@ -52,7 +52,7 @@ const ROUTE_META = {
   },
   '/clients': {
     title: 'Our Clients | Sai Sri Infra Solutions',
-    description: 'Serving corporate offices, retail showrooms, hotels, hospitals, and commercial complexes across South India with over 235+ completed engagements.'
+    description: 'Serving corporate offices, retail showrooms, hotels, hospitals, and commercial complexes across South India with over 700+ completed projects.'
   },
   '/referrals': {
     title: 'Business Referrals | Sai Sri Infra Solutions',

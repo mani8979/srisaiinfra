@@ -56,7 +56,7 @@ export default function ProjectsPage({ onSelectProject, onOpenQuote }) {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
           <ScrollReveal direction="down" delay={0.05}>
             <span className="inline-block px-3.5 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider text-emerald-400 bg-emerald-950/70 border border-emerald-500/30 mb-4">
-              Genuine Portfolio &bull; 235+ Projects Executed
+              Genuine Portfolio &bull; 700+ Projects Executed
             </span>
           </ScrollReveal>
           <ScrollReveal direction="up" delay={0.1}>
