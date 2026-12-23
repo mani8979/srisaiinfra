@@ -243,7 +243,7 @@ export default function Navbar({ onOpenQuote }) {
                       {/* Desktop Hover Dropdown Menu with Fade In / Fade Out & Hover Effects */}
                       <div
                         id="desktop-services-dropdown"
-                        className={`absolute top-full left-0 mt-2 w-[350px] rounded-2xl bg-slate-900/98 backdrop-blur-2xl border border-emerald-500/30 p-2.5 shadow-2xl transition-all duration-300 ease-out z-50 transform origin-top-left ${
+                        className={`absolute top-full left-0 mt-2 w-[350px] rounded-2xl bg-slate-900/[0.98] backdrop-blur-2xl border border-emerald-500/30 p-2.5 shadow-2xl transition-all duration-300 ease-out z-50 transform origin-top-left ${
                           servicesDropdownOpen
                             ? 'opacity-100 translate-y-0 scale-100 visible pointer-events-auto shadow-2xl shadow-emerald-950/50'
                             : 'opacity-0 -translate-y-2 scale-95 invisible pointer-events-none'
@@ -379,7 +379,7 @@ export default function Navbar({ onOpenQuote }) {
         <div
           id="mobile-navigation-menu"
           ref={menuRef}
-          className={`lg:hidden absolute top-full inset-x-0 bg-brand-navy/98 backdrop-blur-xl border-b border-white/10 shadow-2xl transition-all duration-300 ease-in-out transform ${
+          className={`lg:hidden absolute top-full inset-x-0 bg-brand-navy/[0.98] backdrop-blur-xl border-b border-white/10 shadow-2xl transition-all duration-300 ease-in-out transform ${
             isOpen ? 'opacity-100 translate-y-0 visible pointer-events-auto' : 'opacity-0 -translate-y-4 invisible pointer-events-none'
           }`}
           style={{ maxHeight: 'calc(100vh - 96px)' }}
