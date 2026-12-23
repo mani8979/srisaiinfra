@@ -373,13 +373,13 @@ export default function HomePage({ onOpenQuote, onSelectProject, onSelectService
             <div className="flex flex-col md:flex-row md:items-end justify-between mb-12">
               <div>
                 <span className="text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-100/70 px-3 py-1 rounded-md">
-                  Our 3 Core Specialisations
+                  Our 4 Core Specialisations
                 </span>
                 <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-slate-900 font-heading mt-2">
                   Specialized Architectural Services
                 </h2>
                 <p className="text-sm sm:text-base text-slate-600 mt-1 max-w-xl">
-                  Engineered front elevations, architectural structural glazing, and aluminium composite panel works executed to precision.
+                  Engineered front elevations, structural glazing, aluminium composite panel works, and modern modular containers executed to precision.
                 </p>
               </div>
 
@@ -387,14 +387,14 @@ export default function HomePage({ onOpenQuote, onSelectProject, onSelectService
                 to="/services"
                 className="mt-4 md:mt-0 inline-flex items-center text-sm font-semibold text-emerald-700 hover:text-emerald-800 group"
               >
-                <span>Explore All 3 Services</span>
+                <span>Explore All 4 Services</span>
                 <ArrowRight className="w-4 h-4 ml-1 transform group-hover:translate-x-1 transition-transform" />
               </Link>
             </div>
           </ScrollReveal>
 
-          {/* Responsive Services Grid (3 cols desktop, 2 cols tablet, 1 col mobile) */}
-          <StaggerContainer className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8" staggerDelay={0.12}>
+          {/* Responsive Services Grid (4 cols desktop, 2x2 tablet, 1 col mobile) */}
+          <StaggerContainer className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6" staggerDelay={0.12}>
             {featuredServices.map((service) => (
               <StaggerItem
                 key={service.id}
@@ -429,7 +429,7 @@ export default function HomePage({ onOpenQuote, onSelectProject, onSelectService
                   {/* Card Action Buttons */}
                   <div className="pt-2 flex items-center justify-between border-t border-slate-200/80">
                     <Link
-                      to={`/services/${service.id}`}
+                      to={service.route || `/services/${service.id}`}
                       className="text-xs font-semibold text-slate-700 hover:text-emerald-700 transition-colors"
                     >
                       Explore {service.shortTitle} &rarr;
@@ -453,7 +453,7 @@ export default function HomePage({ onOpenQuote, onSelectProject, onSelectService
               to="/services"
               className="inline-flex items-center px-6 py-3 text-sm font-semibold text-white bg-brand-navy hover:bg-brand-navy-light rounded-xl shadow-md transition-colors"
             >
-              <span>Explore All 3 Core Services</span>
+              <span>Explore All 4 Core Services</span>
               <ArrowRight className="w-4 h-4 ml-2" />
             </Link>
           </ScrollReveal>

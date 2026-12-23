@@ -373,9 +373,6 @@ export default function ContactPage() {
                             {s.title}
                           </option>
                         ))}
-                        <option value="Containers (Modular Commercial Spaces)">
-                          Containers (Modular Commercial Spaces)
-                        </option>
                         <option value="Complete Commercial Front Elevation Package">
                           Complete Commercial Front Elevation Package
                         </option>

@@ -126,7 +126,8 @@ export default function Navbar({ onOpenQuote }) {
   ];
 
   // Helper for service icons
-  const getServiceIcon = (index) => {
+  const getServiceIcon = (index, id) => {
+    if (id === 'containers') return <Box className="w-4 h-4" />;
     if (index === 0) return <Building2 className="w-4 h-4" />;
     if (index === 1) return <Maximize2 className="w-4 h-4" />;
     return <Layers className="w-4 h-4" />;
@@ -264,64 +265,41 @@ export default function Navbar({ onOpenQuote }) {
                           </span>
                         </div>
 
-                        {/* Dropdown Items (3 Core Services + Containers) */}
+                        {/* Dropdown Items (4 Services) */}
                         <div className="py-1.5 space-y-1">
-                          {SERVICES.map((service, sIdx) => (
-                            <Link
-                              key={service.id}
-                              to={`/services/${service.id}`}
-                              onClick={() => setServicesDropdownOpen(false)}
-                              className={`group/item flex items-start p-2.5 rounded-xl border transition-all duration-200 cursor-pointer ${
-                                location.pathname === `/services/${service.id}`
-                                  ? 'border-emerald-500/50 bg-emerald-950/70'
-                                  : 'border-transparent hover:border-emerald-500/40 hover:bg-emerald-950/60 hover:shadow-sm'
-                              }`}
-                            >
-                              {/* Service Icon */}
-                              <div className="w-9 h-9 rounded-lg bg-emerald-900/50 border border-emerald-500/30 flex items-center justify-center shrink-0 mt-0.5 text-emerald-400 group-hover/item:scale-110 group-hover/item:bg-emerald-500 group-hover/item:text-slate-950 group-hover/item:shadow-md transition-all duration-200">
-                                {getServiceIcon(sIdx)}
-                              </div>
-
-                              {/* Service Info */}
-                              <div className="ml-3 flex-1 min-w-0">
-                                <div className="flex items-center justify-between">
-                                  <span className="text-sm font-bold text-white group-hover/item:text-emerald-300 transition-colors">
-                                    {service.title}
-                                  </span>
-                                  <ArrowRight className="w-3.5 h-3.5 text-slate-400 opacity-0 -translate-x-2 group-hover/item:opacity-100 group-hover/item:translate-x-0 group-hover/item:text-emerald-400 transition-all duration-200" />
+                          {SERVICES.map((service, sIdx) => {
+                            const targetPath = service.route || `/services/${service.id}`;
+                            return (
+                              <Link
+                                key={service.id}
+                                to={targetPath}
+                                onClick={() => setServicesDropdownOpen(false)}
+                                className={`group/item flex items-start p-2.5 rounded-xl border transition-all duration-200 cursor-pointer ${
+                                  location.pathname === targetPath
+                                    ? 'border-emerald-500/50 bg-emerald-950/70'
+                                    : 'border-transparent hover:border-emerald-500/40 hover:bg-emerald-950/60 hover:shadow-sm'
+                                }`}
+                              >
+                                {/* Service Icon */}
+                                <div className="w-9 h-9 rounded-lg bg-emerald-900/50 border border-emerald-500/30 flex items-center justify-center shrink-0 mt-0.5 text-emerald-400 group-hover/item:scale-110 group-hover/item:bg-emerald-500 group-hover/item:text-slate-950 group-hover/item:shadow-md transition-all duration-200">
+                                  {getServiceIcon(sIdx, service.id)}
                                 </div>
-                                <p className="text-[11px] text-slate-400 group-hover/item:text-slate-200 mt-0.5 leading-snug transition-colors">
-                                  {service.subtitle}
-                                </p>
-                              </div>
-                            </Link>
-                          ))}
 
-                          {/* Containers Item */}
-                          <Link
-                            to="/containers"
-                            onClick={() => setServicesDropdownOpen(false)}
-                            className={`group/item flex items-start p-2.5 rounded-xl border transition-all duration-200 cursor-pointer ${
-                              location.pathname.startsWith('/containers')
-                                ? 'border-emerald-500/50 bg-emerald-950/70'
-                                : 'border-transparent hover:border-emerald-500/40 hover:bg-emerald-950/60 hover:shadow-sm'
-                            }`}
-                          >
-                            <div className="w-9 h-9 rounded-lg bg-emerald-900/50 border border-emerald-500/30 flex items-center justify-center shrink-0 mt-0.5 text-emerald-400 group-hover/item:scale-110 group-hover/item:bg-emerald-500 group-hover/item:text-slate-950 group-hover/item:shadow-md transition-all duration-200">
-                              <Box className="w-4 h-4" />
-                            </div>
-                            <div className="ml-3 flex-1 min-w-0">
-                              <div className="flex items-center justify-between">
-                                <span className="text-sm font-bold text-white group-hover/item:text-emerald-300 transition-colors">
-                                  Containers
-                                </span>
-                                <ArrowRight className="w-3.5 h-3.5 text-slate-400 opacity-0 -translate-x-2 group-hover/item:opacity-100 group-hover/item:translate-x-0 group-hover/item:text-emerald-400 transition-all duration-200" />
-                              </div>
-                              <p className="text-[11px] text-slate-400 group-hover/item:text-slate-200 mt-0.5 leading-snug transition-colors">
-                                Modern Modular Commercial Spaces
-                              </p>
-                            </div>
-                          </Link>
+                                {/* Service Info */}
+                                <div className="ml-3 flex-1 min-w-0">
+                                  <div className="flex items-center justify-between">
+                                    <span className="text-sm font-bold text-white group-hover/item:text-emerald-300 transition-colors">
+                                      {service.title}
+                                    </span>
+                                    <ArrowRight className="w-3.5 h-3.5 text-slate-400 opacity-0 -translate-x-2 group-hover/item:opacity-100 group-hover/item:translate-x-0 group-hover/item:text-emerald-400 transition-all duration-200" />
+                                  </div>
+                                  <p className="text-[11px] text-slate-400 group-hover/item:text-slate-200 mt-0.5 leading-snug transition-colors">
+                                    {service.subtitle}
+                                  </p>
+                                </div>
+                              </Link>
+                            );
+                          })}
                         </div>
 
                         {/* Dropdown Footer Link */}
@@ -494,66 +472,40 @@ export default function Navbar({ onOpenQuote }) {
                             <ArrowRight className="w-3.5 h-3.5 opacity-70" />
                           </NavLink>
 
-                          {/* The 3 Core Services */}
-                          {SERVICES.map((s, idx) => (
-                            <Link
-                              key={s.id}
-                              to={`/services/${s.id}`}
-                              onClick={() => {
-                                setIsOpen(false);
-                                setMobileServicesOpen(false);
-                              }}
-                              className={`group flex items-center justify-between px-3 py-2.5 rounded-lg text-sm border transition-all duration-200 ${
-                                location.pathname === `/services/${s.id}`
-                                  ? 'text-white bg-emerald-950/70 border-emerald-500/40'
-                                  : 'text-slate-200 hover:text-white hover:bg-emerald-950/50 active:bg-emerald-900/70 border-transparent hover:border-emerald-500/30'
-                              }`}
-                            >
-                              <div className="flex items-center space-x-2.5 min-w-0">
-                                <div className="w-7 h-7 rounded-md bg-emerald-900/50 border border-emerald-500/30 flex items-center justify-center shrink-0 text-emerald-400 group-hover:scale-105 transition-transform">
-                                  {getServiceIcon(idx)}
-                                </div>
-                                <div className="truncate">
-                                  <div className="font-semibold text-xs sm:text-sm group-hover:text-emerald-300 transition-colors truncate">
-                                    {s.title}
+                          {/* All 4 Services */}
+                          {SERVICES.map((s, idx) => {
+                            const targetPath = s.route || `/services/${s.id}`;
+                            return (
+                              <Link
+                                key={s.id}
+                                to={targetPath}
+                                onClick={() => {
+                                  setIsOpen(false);
+                                  setMobileServicesOpen(false);
+                                }}
+                                className={`group flex items-center justify-between px-3 py-2.5 rounded-lg text-sm border transition-all duration-200 ${
+                                  location.pathname === targetPath
+                                    ? 'text-white bg-emerald-950/70 border-emerald-500/40'
+                                    : 'text-slate-200 hover:text-white hover:bg-emerald-950/50 active:bg-emerald-900/70 border-transparent hover:border-emerald-500/30'
+                                }`}
+                              >
+                                <div className="flex items-center space-x-2.5 min-w-0">
+                                  <div className="w-7 h-7 rounded-md bg-emerald-900/50 border border-emerald-500/30 flex items-center justify-center shrink-0 text-emerald-400 group-hover:scale-105 transition-transform">
+                                    {getServiceIcon(idx, s.id)}
                                   </div>
-                                  <div className="text-[10px] text-slate-400 group-hover:text-slate-300 truncate">
-                                    {s.subtitle}
+                                  <div className="truncate">
+                                    <div className="font-semibold text-xs sm:text-sm group-hover:text-emerald-300 transition-colors truncate">
+                                      {s.title}
+                                    </div>
+                                    <div className="text-[10px] text-slate-400 group-hover:text-slate-300 truncate">
+                                      {s.subtitle}
+                                    </div>
                                   </div>
                                 </div>
-                              </div>
-                              <ArrowRight className="w-3.5 h-3.5 text-slate-500 group-hover:text-emerald-400 group-hover:translate-x-1 transition-all shrink-0 ml-2" />
-                            </Link>
-                          ))}
-
-                          {/* Containers Item */}
-                          <Link
-                            to="/containers"
-                            onClick={() => {
-                              setIsOpen(false);
-                              setMobileServicesOpen(false);
-                            }}
-                            className={`group flex items-center justify-between px-3 py-2.5 rounded-lg text-sm border transition-all duration-200 ${
-                              location.pathname.startsWith('/containers')
-                                ? 'text-white bg-emerald-950/70 border-emerald-500/40'
-                                : 'text-slate-200 hover:text-white hover:bg-emerald-950/50 active:bg-emerald-900/70 border-transparent hover:border-emerald-500/30'
-                            }`}
-                          >
-                            <div className="flex items-center space-x-2.5 min-w-0">
-                              <div className="w-7 h-7 rounded-md bg-emerald-900/50 border border-emerald-500/30 flex items-center justify-center shrink-0 text-emerald-400 group-hover:scale-105 transition-transform">
-                                <Box className="w-4 h-4" />
-                              </div>
-                              <div className="truncate">
-                                <div className="font-semibold text-xs sm:text-sm group-hover:text-emerald-300 transition-colors truncate">
-                                  Containers
-                                </div>
-                                <div className="text-[10px] text-slate-400 group-hover:text-slate-300 truncate">
-                                  Modern Modular Commercial Spaces
-                                </div>
-                              </div>
-                            </div>
-                            <ArrowRight className="w-3.5 h-3.5 text-slate-500 group-hover:text-emerald-400 group-hover:translate-x-1 transition-all shrink-0 ml-2" />
-                          </Link>
+                                <ArrowRight className="w-3.5 h-3.5 text-slate-500 group-hover:text-emerald-400 group-hover:translate-x-1 transition-all shrink-0 ml-2" />
+                              </Link>
+                            );
+                          })}
                         </div>
                       </div>
                     </div>

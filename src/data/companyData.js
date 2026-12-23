@@ -21,7 +21,7 @@ export const COMPANY_INFO = {
   stats: [
     { label: "Established Year", value: "2017", detail: "Serving commercial & architectural clients" },
     { label: "Projects & Engagements", value: "235+", detail: "Documented portfolio milestone" },
-    { label: "Core Specialisations", value: "3 Core", detail: "Elevations, Glazing & Aluminium Composite Panels" },
+    { label: "Core Specialisations", value: "4 Core", detail: "Elevations, Glazing, ACP Panels & Modular Containers" },
     { label: "Client Satisfaction", value: "100%", detail: "Committed to quality & precision" }
   ]
 };
@@ -82,6 +82,26 @@ export const SERVICES = [
       "High fire retardancy, impact strength & zero-maintenance finish",
       "Precision 90-degree corner bends, V-grooving & silicone weather sealing",
       "Extensive selection of metallic, solid, and wooden texture finishes"
+    ]
+  },
+  {
+    id: "containers",
+    route: "/containers",
+    title: "Containers",
+    shortTitle: "Containers",
+    navLabel: "Containers",
+    subtitle: "Modern Modular Commercial Spaces",
+    shortDesc: "Modern modular commercial container structures including coffee shops, cafés, restaurants, food courts, and custom retail outlets.",
+    fullDesc: "Sai Sri Infra Solutions designs and fabricates modern modular commercial container spaces engineered for rapid business deployment. Combining heavy-gauge steel framing, precision ACP and wood-textured cladding, toughened glass serving windows, and integrated architectural LED lighting for cafés, food courts, eateries, and custom commercial studios.",
+    image: "/containers/hero-container.webp",
+    slideRef: "Modular Commercial",
+    features: [
+      "Container coffee shops, drive-thru kiosks & contemporary cafés",
+      "Container restaurants, food court stalls & burger outlets",
+      "Fluted wood-slat cladding, ACP exteriors & corrugated steel framing",
+      "Toughened glass serving counters & hydraulic lift-up canopies",
+      "Integrated warm LED perimeter strip & recessed soffit lighting",
+      "Fully customized commercial layouts tailored to site requirements"
     ]
   }
 ];

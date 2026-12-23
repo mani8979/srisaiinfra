@@ -3,7 +3,7 @@ import { Calculator, ArrowRight, CheckCircle2, Clock, ShieldCheck, Sparkles } fr
 import { SERVICES, COMPANY_INFO } from '../data/companyData';
 
 export default function ProjectEstimator({ onOpenQuote }) {
-  const [selectedService, setSelectedService] = useState('Front Elevation ACP Sheet Fixing');
+  const [selectedService, setSelectedService] = useState(SERVICES[0]?.title || 'Elevations');
   const [area, setArea] = useState(1500);
   const [buildingType, setBuildingType] = useState('Retail Showroom / Storefront');
 
@@ -24,6 +24,9 @@ export default function ProjectEstimator({ onOpenQuote }) {
     }
     if (selectedService.includes('Elevations')) {
       return 'Commercial Front Elevation Framing with Heavy-Duty Aluminium Sub-Structure, Integrated Cladding & Structural Glazing';
+    }
+    if (selectedService.includes('Containers')) {
+      return 'Custom Modular Steel Container Structure with Fluted Wood & PVDF ACP Cladding, Toughened Glass Serving Windows & LED Lighting';
     }
     return 'Heavy-Gauge Powder-Coated Aluminium Framing with Toughened Glazing & Composite Panel Inserts';
   };
