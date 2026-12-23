@@ -113,24 +113,38 @@
 
 /* Three-line hamburger animation rules */
 .hamburger-line {
+  position: absolute;
+  left: 0;
   display: block;
-  width: 24px;
-  height: 2.5px;
+  width: 100%;
+  height: 2px;
   background-color: currentColor;
   border-radius: 9999px;
-  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.2s ease-in-out;
+  transition: top 0.25s cubic-bezier(0.4, 0, 0.2, 1), transform 0.25s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.2s ease-in-out;
   transform-origin: center;
 }
 
+.hamburger-line.line-1 {
+  top: 0;
+}
+.hamburger-line.line-2 {
+  top: 7px;
+}
+.hamburger-line.line-3 {
+  top: 14px;
+}
+
 .hamburger-active .line-1 {
-  transform: translateY(7px) rotate(45deg);
+  top: 7px;
+  transform: rotate(45deg);
 }
 .hamburger-active .line-2 {
   opacity: 0;
   transform: scaleX(0);
 }
 .hamburger-active .line-3 {
-  transform: translateY(-7px) rotate(-45deg);
+  top: 7px;
+  transform: rotate(-45deg);
 }
 
 /* Prevent unwanted horizontal scroll */

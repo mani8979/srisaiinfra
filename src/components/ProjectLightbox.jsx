@@ -107,9 +107,11 @@ export default function ProjectLightbox({ project, projects, onClose, onSelectPr
                 <Tag className="w-3 h-3 mr-1" />
                 {project.category}
               </span>
-              <span className="text-xs text-slate-400 font-mono">
-                {project.slideRef}
-              </span>
+              {project.slideRef && (
+                <span className="text-xs text-slate-400 font-mono">
+                  {project.slideRef}
+                </span>
+              )}
             </div>
             <h3 id="lightbox-title" className="text-base sm:text-lg font-bold text-white mt-1">
               {project.title}
@@ -121,7 +123,7 @@ export default function ProjectLightbox({ project, projects, onClose, onSelectPr
 
           <div className="text-right shrink-0">
             <span className="text-[11px] text-amber-400/90 bg-amber-950/40 px-2 py-1 rounded border border-amber-500/20">
-              Verified Genuine Site Photo
+              {project.badgeText || 'Verified Genuine Site Photo'}
             </span>
           </div>
         </div>

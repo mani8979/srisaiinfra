@@ -15,6 +15,7 @@ import ProjectsPage from './pages/ProjectsPage';
 import ClientsPage from './pages/ClientsPage';
 import ReferralsPage from './pages/ReferralsPage';
 import ContactPage from './pages/ContactPage';
+import ContainersPage from './pages/ContainersPage';
 
 import { PROJECTS } from './data/companyData';
 
@@ -46,6 +47,10 @@ const ROUTE_META = {
   '/contact': {
     title: 'Contact Us | Sai Sri Infra Solutions',
     description: 'Connect with Sai Sri Infra Solutions for commercial project enquiries, site surveys, and cost estimates. Call +91 82972 01888 or chat on WhatsApp.'
+  },
+  '/containers': {
+    title: 'Containers – Modern Modular Commercial Spaces',
+    description: 'Explore innovative modular container solutions by Sai Sri Infra Solutions: Container Coffee Shops, Container Restaurants, Food Courts, Burger Shops, Premium Cafes, and Customized Commercial Containers.'
   }
 };
 
@@ -95,6 +100,7 @@ function MainApp() {
   const [isQuoteOpen, setIsQuoteOpen] = useState(false);
   const [quoteInitialService, setQuoteInitialService] = useState('');
   const [selectedProject, setSelectedProject] = useState(null);
+  const [lightboxProjects, setLightboxProjects] = useState(PROJECTS);
   const [selectedService, setSelectedService] = useState(null);
 
   const handleOpenQuote = (serviceName = '') => {
@@ -107,7 +113,8 @@ function MainApp() {
     setQuoteInitialService('');
   };
 
-  const handleSelectProject = (project) => {
+  const handleSelectProject = (project, collection = PROJECTS) => {
+    setLightboxProjects(collection);
     setSelectedProject(project);
   };
 
@@ -183,6 +190,12 @@ function MainApp() {
               element={<ReferralsPage onOpenQuote={handleOpenQuote} />}
             />
             <Route
+              path="/containers"
+              element={
+                <ContainersPage onSelectProject={handleSelectProject} />
+              }
+            />
+            <Route
               path="/contact"
               element={<ContactPage />}
             />
@@ -226,7 +239,7 @@ function MainApp() {
       {selectedProject && (
         <ProjectLightbox
           project={selectedProject}
-          projects={PROJECTS}
+          projects={lightboxProjects}
           onClose={handleCloseProjectLightbox}
           onSelectProject={setSelectedProject}
         />

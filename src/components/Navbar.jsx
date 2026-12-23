@@ -119,6 +119,7 @@ export default function Navbar({ onOpenQuote }) {
     { name: 'About Us', path: '/about' },
     { name: 'Services', path: '/services' },
     { name: 'Projects', path: '/projects' },
+    { name: 'Containers', path: '/containers' },
     { name: 'Our Clients', path: '/clients' },
     { name: 'Referrals', path: '/referrals' },
     { name: 'Contact Us', path: '/contact' },
@@ -204,7 +205,7 @@ export default function Navbar({ onOpenQuote }) {
             </Link>
 
             {/* Desktop Navigation Links with Hover Dropdown */}
-            <nav className="hidden lg:flex items-center space-x-1 xl:space-x-2" aria-label="Desktop Navigation">
+            <nav className="hidden lg:flex items-center space-x-0.5 xl:space-x-1.5" aria-label="Desktop Navigation">
               {navLinks.map((link) => {
                 if (link.name === 'Services') {
                   const isServicesActive = location.pathname.startsWith('/services');
@@ -221,7 +222,7 @@ export default function Navbar({ onOpenQuote }) {
                       <NavLink
                         to={link.path}
                         className={({ isActive }) =>
-                          `inline-flex items-center px-3 py-2 rounded-md text-sm font-medium transition-all duration-200 cursor-pointer ${
+                          `inline-flex items-center px-2.5 xl:px-3 py-2 rounded-md text-sm font-medium whitespace-nowrap transition-all duration-200 cursor-pointer ${
                             isActive || servicesDropdownOpen
                               ? 'text-white bg-white/10 shadow-sm border-b-2 border-brand-green-emerald'
                               : 'text-slate-300 hover:text-white hover:bg-white/5'
@@ -312,7 +313,7 @@ export default function Navbar({ onOpenQuote }) {
                     key={link.path}
                     to={link.path}
                     className={({ isActive }) =>
-                      `px-3 py-2 rounded-md text-sm font-medium transition-all duration-200 ${
+                      `px-2.5 xl:px-3 py-2 rounded-md text-sm font-medium whitespace-nowrap transition-all duration-200 ${
                         isActive
                           ? 'text-white bg-white/10 shadow-sm border-b-2 border-brand-green-emerald'
                           : 'text-slate-300 hover:text-white hover:bg-white/5'
@@ -364,7 +365,7 @@ export default function Navbar({ onOpenQuote }) {
               >
                 {/* 3 clearly visible horizontal lines */}
                 <span className="sr-only">{isOpen ? 'Close Menu' : 'Open Menu'}</span>
-                <div className="w-6 h-5 flex flex-col justify-between items-center py-0.5">
+                <div className="relative w-5 h-4">
                   <span className="hamburger-line line-1"></span>
                   <span className="hamburger-line line-2"></span>
                   <span className="hamburger-line line-3"></span>
@@ -378,13 +379,13 @@ export default function Navbar({ onOpenQuote }) {
         <div
           id="mobile-navigation-menu"
           ref={menuRef}
-          className={`lg:hidden fixed inset-x-0 top-[60px] sm:top-[66px] bg-brand-navy/98 backdrop-blur-xl border-b border-white/10 shadow-2xl transition-all duration-300 ease-in-out transform ${
+          className={`lg:hidden absolute top-full inset-x-0 bg-brand-navy/98 backdrop-blur-xl border-b border-white/10 shadow-2xl transition-all duration-300 ease-in-out transform ${
             isOpen ? 'opacity-100 translate-y-0 visible pointer-events-auto' : 'opacity-0 -translate-y-4 invisible pointer-events-none'
           }`}
-          style={{ maxHeight: 'calc(100vh - 66px)' }}
+          style={{ maxHeight: 'calc(100vh - 96px)' }}
           aria-hidden={!isOpen}
         >
-          <div className="px-4 py-5 max-w-md mx-auto overflow-y-auto space-y-4 overscroll-contain" style={{ maxHeight: 'calc(100vh - 80px)' }}>
+          <div className="px-4 py-5 max-w-md mx-auto overflow-y-auto space-y-4 overscroll-contain" style={{ maxHeight: 'calc(100vh - 104px)' }}>
             {/* Quick Mobile Motto Badge */}
             <div className="bg-emerald-950/40 border border-emerald-500/30 rounded-lg p-3 text-center">
               <p className="text-xs text-slate-300">
