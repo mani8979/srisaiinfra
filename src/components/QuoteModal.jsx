@@ -248,6 +248,9 @@ export default function QuoteModal({ isOpen, onClose, initialService = '' }) {
                       {s.title}
                     </option>
                   ))}
+                  <option value="Containers (Modular Commercial Spaces)">
+                    Containers (Modular Commercial Spaces)
+                  </option>
                   <option value="General Commercial Elevation Consultation">
                     General Commercial Elevation Consultation
                   </option>

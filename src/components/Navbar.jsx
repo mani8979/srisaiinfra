@@ -8,7 +8,8 @@ import {
   ChevronDown, 
   Building2, 
   Maximize2, 
-  Layers 
+  Layers,
+  Box
 } from 'lucide-react';
 import { COMPANY_INFO, SERVICES } from '../data/companyData';
 
@@ -119,7 +120,6 @@ export default function Navbar({ onOpenQuote }) {
     { name: 'About Us', path: '/about' },
     { name: 'Services', path: '/services' },
     { name: 'Projects', path: '/projects' },
-    { name: 'Containers', path: '/containers' },
     { name: 'Our Clients', path: '/clients' },
     { name: 'Referrals', path: '/referrals' },
     { name: 'Contact Us', path: '/contact' },
@@ -208,7 +208,9 @@ export default function Navbar({ onOpenQuote }) {
             <nav className="hidden lg:flex items-center space-x-0.5 xl:space-x-1.5" aria-label="Desktop Navigation">
               {navLinks.map((link) => {
                 if (link.name === 'Services') {
-                  const isServicesActive = location.pathname.startsWith('/services');
+                  const isServicesActive =
+                    location.pathname.startsWith('/services') ||
+                    location.pathname.startsWith('/containers');
 
                   return (
                     <div
@@ -221,9 +223,9 @@ export default function Navbar({ onOpenQuote }) {
                       {/* Services Header Button / Link */}
                       <NavLink
                         to={link.path}
-                        className={({ isActive }) =>
-                          `inline-flex items-center px-2.5 xl:px-3 py-2 rounded-md text-sm font-medium whitespace-nowrap transition-all duration-200 cursor-pointer ${
-                            isActive || servicesDropdownOpen
+                        className={() =>
+                          `inline-flex items-center px-3 py-2 rounded-md text-sm font-medium whitespace-nowrap transition-all duration-200 cursor-pointer ${
+                            isServicesActive || servicesDropdownOpen
                               ? 'text-white bg-white/10 shadow-sm border-b-2 border-brand-green-emerald'
                               : 'text-slate-300 hover:text-white hover:bg-white/5'
                           }`
@@ -258,11 +260,11 @@ export default function Navbar({ onOpenQuote }) {
                           </span>
                           <span className="inline-flex items-center space-x-1.5 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-950/80 text-emerald-400 border border-emerald-500/40">
                             <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-                            <span>3 Services</span>
+                            <span>4 Services</span>
                           </span>
                         </div>
 
-                        {/* Dropdown Items (The 3 Core Services) */}
+                        {/* Dropdown Items (3 Core Services + Containers) */}
                         <div className="py-1.5 space-y-1">
                           {SERVICES.map((service, sIdx) => (
                             <Link
@@ -290,6 +292,32 @@ export default function Navbar({ onOpenQuote }) {
                               </div>
                             </Link>
                           ))}
+
+                          {/* Containers Item */}
+                          <Link
+                            to="/containers"
+                            onClick={() => setServicesDropdownOpen(false)}
+                            className={`group/item flex items-start p-2.5 rounded-xl border transition-all duration-200 cursor-pointer ${
+                              location.pathname.startsWith('/containers')
+                                ? 'border-emerald-500/50 bg-emerald-950/70'
+                                : 'border-transparent hover:border-emerald-500/40 hover:bg-emerald-950/60 hover:shadow-sm'
+                            }`}
+                          >
+                            <div className="w-9 h-9 rounded-lg bg-emerald-900/50 border border-emerald-500/30 flex items-center justify-center shrink-0 mt-0.5 text-emerald-400 group-hover/item:scale-110 group-hover/item:bg-emerald-500 group-hover/item:text-slate-950 group-hover/item:shadow-md transition-all duration-200">
+                              <Box className="w-4 h-4" />
+                            </div>
+                            <div className="ml-3 flex-1 min-w-0">
+                              <div className="flex items-center justify-between">
+                                <span className="text-sm font-bold text-white group-hover/item:text-emerald-300 transition-colors">
+                                  Containers
+                                </span>
+                                <ArrowRight className="w-3.5 h-3.5 text-slate-400 opacity-0 -translate-x-2 group-hover/item:opacity-100 group-hover/item:translate-x-0 group-hover/item:text-emerald-400 transition-all duration-200" />
+                              </div>
+                              <p className="text-[11px] text-slate-400 group-hover/item:text-slate-200 mt-0.5 leading-snug transition-colors">
+                                Modern Modular Commercial Spaces
+                              </p>
+                            </div>
+                          </Link>
                         </div>
 
                         {/* Dropdown Footer Link */}
@@ -398,7 +426,9 @@ export default function Navbar({ onOpenQuote }) {
             <nav className="flex flex-col space-y-1.5" aria-label="Mobile Navigation">
               {navLinks.map((link) => {
                 if (link.name === 'Services') {
-                  const isServicesActive = location.pathname === '/services';
+                  const isServicesActive =
+                    location.pathname === '/services' ||
+                    location.pathname.startsWith('/containers');
 
                   return (
                     <div key={link.path} className="rounded-xl overflow-hidden bg-white/[0.03] border border-white/10">
@@ -417,7 +447,7 @@ export default function Navbar({ onOpenQuote }) {
                         <div className="flex items-center space-x-2">
                           <span>{link.name}</span>
                           <span className="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 font-semibold border border-emerald-500/30">
-                            3 Services
+                            4 Services
                           </span>
                         </div>
 
@@ -436,7 +466,7 @@ export default function Navbar({ onOpenQuote }) {
                         id="mobile-services-dropdown"
                         className={`overflow-hidden transition-all duration-300 ease-in-out ${
                           mobileServicesOpen
-                            ? 'max-h-96 opacity-100 py-2.5'
+                            ? 'max-h-[34rem] opacity-100 py-2.5'
                             : 'max-h-0 opacity-0 pointer-events-none py-0'
                         }`}
                       >
@@ -456,7 +486,7 @@ export default function Navbar({ onOpenQuote }) {
                               }`
                             }
                           >
-                            <span>Explore All 3 Services Overview</span>
+                            <span>Explore All 4 Services Overview</span>
                             <ArrowRight className="w-3.5 h-3.5 opacity-70" />
                           </NavLink>
 
@@ -487,6 +517,35 @@ export default function Navbar({ onOpenQuote }) {
                               <ArrowRight className="w-3.5 h-3.5 text-slate-500 group-hover:text-emerald-400 group-hover:translate-x-1 transition-all shrink-0 ml-2" />
                             </Link>
                           ))}
+
+                          {/* Containers Item */}
+                          <Link
+                            to="/containers"
+                            onClick={() => {
+                              setIsOpen(false);
+                              setMobileServicesOpen(false);
+                            }}
+                            className={`group flex items-center justify-between px-3 py-2.5 rounded-lg text-sm border transition-all duration-200 ${
+                              location.pathname.startsWith('/containers')
+                                ? 'text-white bg-emerald-950/70 border-emerald-500/40'
+                                : 'text-slate-200 hover:text-white hover:bg-emerald-950/50 active:bg-emerald-900/70 border-transparent hover:border-emerald-500/30'
+                            }`}
+                          >
+                            <div className="flex items-center space-x-2.5 min-w-0">
+                              <div className="w-7 h-7 rounded-md bg-emerald-900/50 border border-emerald-500/30 flex items-center justify-center shrink-0 text-emerald-400 group-hover:scale-105 transition-transform">
+                                <Box className="w-4 h-4" />
+                              </div>
+                              <div className="truncate">
+                                <div className="font-semibold text-xs sm:text-sm group-hover:text-emerald-300 transition-colors truncate">
+                                  Containers
+                                </div>
+                                <div className="text-[10px] text-slate-400 group-hover:text-slate-300 truncate">
+                                  Modern Modular Commercial Spaces
+                                </div>
+                              </div>
+                            </div>
+                            <ArrowRight className="w-3.5 h-3.5 text-slate-500 group-hover:text-emerald-400 group-hover:translate-x-1 transition-all shrink-0 ml-2" />
+                          </Link>
                         </div>
                       </div>
                     </div>

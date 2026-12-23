@@ -86,11 +86,6 @@ export default function Footer({ onOpenQuote }) {
                   </Link>
                 </li>
                 <li>
-                  <Link to="/containers" className="hover:text-emerald-400 transition-colors">
-                    Containers
-                  </Link>
-                </li>
-                <li>
                   <Link to="/clients" className="hover:text-emerald-400 transition-colors">
                     Clients & Sectors
                   </Link>
@@ -124,6 +119,14 @@ export default function Footer({ onOpenQuote }) {
                     </Link>
                   </li>
                 ))}
+                <li>
+                  <Link
+                    to="/containers"
+                    className="hover:text-emerald-400 transition-colors flex items-center"
+                  >
+                    <span className="truncate">Containers</span>
+                  </Link>
+                </li>
                 <li>
                   <Link
                     to="/services"
