@@ -24,14 +24,14 @@ export default function QuoteModal({ isOpen, onClose, initialService = '' }) {
     const handleKeyDown = (e) => {
       if (e.key === 'Escape') onClose();
     };
-    const originalOverflow = document.body.style.overflow;
+    const originalOverflow = document.documentElement.style.overflow;
     if (isOpen) {
       window.addEventListener('keydown', handleKeyDown);
-      document.body.style.overflow = 'hidden';
+      document.documentElement.style.overflow = 'hidden';
     }
     return () => {
       window.removeEventListener('keydown', handleKeyDown);
-      document.body.style.overflow = originalOverflow;
+      document.documentElement.style.overflow = originalOverflow;
     };
   }, [isOpen, onClose]);
 

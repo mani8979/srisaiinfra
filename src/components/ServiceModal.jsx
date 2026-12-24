@@ -11,12 +11,12 @@ export default function ServiceModal({ service, onClose, onOpenQuote }) {
     };
     window.addEventListener('keydown', handleKeyDown);
 
-    const originalOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
+    const originalOverflow = document.documentElement.style.overflow;
+    document.documentElement.style.overflow = 'hidden';
 
     return () => {
       window.removeEventListener('keydown', handleKeyDown);
-      document.body.style.overflow = originalOverflow;
+      document.documentElement.style.overflow = originalOverflow;
     };
   }, [service, onClose]);
 

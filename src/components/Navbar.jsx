@@ -45,12 +45,13 @@ export default function Navbar({ onOpenQuote }) {
   }, [location.pathname, location.search]);
 
   // Prevent background scrolling when mobile menu is open
+  // Lock <html> rather than <body> so body does not become an overflow scroll container that breaks sticky header positioning
   useEffect(() => {
     if (isOpen) {
-      const originalOverflow = document.body.style.overflow;
-      document.body.style.overflow = 'hidden';
+      const originalOverflow = document.documentElement.style.overflow;
+      document.documentElement.style.overflow = 'hidden';
       return () => {
-        document.body.style.overflow = originalOverflow;
+        document.documentElement.style.overflow = originalOverflow;
       };
     }
   }, [isOpen]);

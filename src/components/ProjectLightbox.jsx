@@ -34,12 +34,12 @@ export default function ProjectLightbox({ project, projects, onClose, onSelectPr
     };
     window.addEventListener('keydown', handleKeyDown);
 
-    const originalOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
+    const originalOverflow = document.documentElement.style.overflow;
+    document.documentElement.style.overflow = 'hidden';
 
     return () => {
       window.removeEventListener('keydown', handleKeyDown);
-      document.body.style.overflow = originalOverflow;
+      document.documentElement.style.overflow = originalOverflow;
     };
   }, [project, onClose, handlePrev, handleNext]);
 
